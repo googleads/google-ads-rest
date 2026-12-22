@@ -75,8 +75,9 @@ EOF
 #   OAUTH2_ACCESS_TOKEN:
 #     See https://developers.google.com/google-ads/api/rest/auth#request-headers
 #     for details.
-#   NCA_GOAL_RESOURCE_NAME: Resource name of an existing NCA Goal
-#     (customers/{customer_id}/goals/{goal_id}).
+#   NCA_GOAL_RESOURCE_NAME: Resource name of the NCA Goal
+#     (customers/{customer_id}/goals/{goal_id}) as returned by the previous
+#     step.
 curl --compressed --fail-with-body --request POST \
   "https://googleads.googleapis.com/v${API_VERSION}/customers/${CUSTOMER_ID}/Goals:mutate" \
   --header "Content-Type: application/json" \
@@ -190,8 +191,9 @@ EOF
 #     for details.
 #   CAMPAIGN_RESOURCE_NAME: Resource name of an existing Campaign
 #     (customers/{customer_id}/campaigns/{campaign_id}).
-#   NCA_GOAL_RESOURCE_NAME: Resource name of an existing NCA Goal
-#     (customers/{customer_id}/goals/{goal_id}).
+#   NCA_GOAL_RESOURCE_NAME: Resource name of the NCA Goal
+#     (customers/{customer_id}/goals/{goal_id}) as returned when creating the
+#     account-level NCA Goal in the earlier step.
 curl --compressed --fail-with-body --request POST \
   "https://googleads.googleapis.com/v${API_VERSION}/customers/${CUSTOMER_ID}/CampaignGoalConfigs:mutate" \
   --header "Content-Type: application/json" \
@@ -233,8 +235,9 @@ EOF
 #     for details.
 #   CAMPAIGN_RESOURCE_NAME: Resource name of an existing supported Campaign
 #     (customers/{customer_id}/campaigns/{campaign_id}).
-#   RETENTION_GOAL_RESOURCE_NAME: Resource name of an existing Retention Goal
-#     (customers/{customer_id}/goals/{goal_id}).
+#   RETENTION_GOAL_RESOURCE_NAME: Resource name of the Customer Retention
+#     Goal (customers/{customer_id}/goals/{goal_id}) as returned when
+#     creating the account-level Customer Retention Goal in the earlier step.
 curl --compressed --fail-with-body --request POST \
   "https://googleads.googleapis.com/v${API_VERSION}/customers/${CUSTOMER_ID}/CampaignGoalConfigs:mutate" \
   --header "Content-Type: application/json" \
@@ -272,8 +275,9 @@ EOF
 #     for details.
 #   CAMPAIGN_RESOURCE_NAME: Resource name of an existing Performance Max or
 #     Shopping Campaign (customers/{customer_id}/campaigns/{campaign_id}).
-#   LOYALTY_GOAL_RESOURCE_NAME: Resource name of an existing Loyalty Goal
-#     (customers/{customer_id}/goals/{goal_id}).
+#   LOYALTY_GOAL_RESOURCE_NAME: Resource name of the Loyalty Retention Goal
+#     (customers/{customer_id}/goals/{goal_id}) as returned when creating the
+#     account-level Loyalty Retention Goal in the earlier step.
 curl --compressed --fail-with-body --request POST \
   "https://googleads.googleapis.com/v${API_VERSION}/customers/${CUSTOMER_ID}/CampaignGoalConfigs:mutate" \
   --header "Content-Type: application/json" \
